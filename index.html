@@ -546,6 +546,40 @@ if (planForm) {
 }
 
 displayPlans();
+ // DASHBOARD STATISTICS
+
+function updateDashboard() {
+
+  const lessons = JSON.parse(
+    localStorage.getItem("teacherLessons") || "[]"
+  );
+
+  const reflections = JSON.parse(
+    localStorage.getItem("teacherReflections") || "[]"
+  );
+
+  const plans = JSON.parse(
+    localStorage.getItem("teacherPlans") || "[]"
+  );
+
+  const lessonCount = document.getElementById("lessonCount");
+  const feedbackCount = document.getElementById("feedbackCount");
+  const planCount = document.getElementById("planCount");
+
+  if (lessonCount) {
+    lessonCount.textContent = lessons.length;
+  }
+
+  if (feedbackCount) {
+    feedbackCount.textContent = reflections.length;
+  }
+
+  if (planCount) {
+    planCount.textContent = plans.length;
+  }
+}
+
+updateDashboard(); 
 </script>
 </body>
 </html>
