@@ -175,7 +175,26 @@ footer{text-align:center;padding:20px;color:#66756c}
 
 </section>
 
-<section id="reports" class="page">
+<section id="feedback" class="page">
+
+<div class="card">
+
+<h2>AI Teacher Feedback / የAI ግብረመልስ</h2>
+
+<p>Review your teaching reflection and receive improvement suggestions.</p>
+
+<button type="button" onclick="generateFeedback()">
+Generate Feedback / ግብረመልስ ፍጠር
+</button>
+
+<div id="feedbackResult" class="card">
+Feedback will appear here.
+</div>
+
+</div>
+
+</section>
+  <section id="reports" class="page">
 <div class="card">
 <h2 data-en="Reports" data-am="ሪፖርቶች">Reports</h2>
 <p data-en="Reports module will be added next." data-am="የሪፖርት ክፍል በቀጣይ ይጨመራል።">የሪፖርት ክፍል በቀጣይ ይጨመራል።</p>
@@ -377,6 +396,50 @@ if (reflectionForm) {
 }
 
 displayReflections();
+  // AI FEEDBACK GENERATOR
+
+function generateFeedback() {
+
+  const result = document.getElementById("feedbackResult");
+
+  const savedReflections = JSON.parse(
+    localStorage.getItem("teacherReflections") || "[]"
+  );
+
+  if (savedReflections.length === 0) {
+    result.textContent =
+      "Please save a Self-Reflection first. / እባክዎ መጀመሪያ ራስን መገምገም ያስቀምጡ።";
+    return;
+  }
+
+  const reflection = savedReflections[savedReflections.length - 1];
+
+  let feedback = "";
+
+  if (reflection.understanding === "Yes") {
+    feedback += "Strength: Students understood the lesson. Continue using effective teaching methods.\n\n";
+  } else if (reflection.understanding === "Partially") {
+    feedback += "Suggestion: Use more examples, questions, and group activities to improve understanding.\n\n";
+  } else {
+    feedback += "Priority: Review the lesson objectives and explain difficult concepts using demonstrations and simple examples.\n\n";
+  }
+
+  if (reflection.wentWell) {
+    feedback += "Positive Practice: " + reflection.wentWell + "\n\n";
+  }
+
+  if (reflection.challenges) {
+    feedback += "Area to Improve: " + reflection.challenges + "\n\n";
+  }
+
+  if (reflection.improvement) {
+    feedback += "Next Action: " + reflection.improvement + "\n\n";
+  }
+
+  feedback += "Remember: Review student participation and learning evidence in your next lesson.";
+
+  result.textContent = feedback;
+}
 </script>
 </body>
 </html>
