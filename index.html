@@ -3,256 +3,117 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>AI Teacher Feedback System</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f1f5f3;
-  color: #20352a;
-}
-
-header {
-  background: #176b45;
-  color: white;
-  padding: 18px;
-}
-
-.header-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-header h2 {
-  margin: 0;
-}
-
-button {
-  padding: 11px 16px;
-  border: none;
-  border-radius: 7px;
-  background: #176b45;
-  color: white;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-#langBtn {
-  background: white;
-  color: #176b45;
-  font-weight: bold;
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 18px;
-}
-
-nav button {
-  background: #ffffff25;
-}
-
-nav button:hover {
-  background: #ffffff45;
-}
-
-.container {
-  max-width: 1000px;
-  margin: auto;
-  padding: 18px;
-}
-
-.welcome {
-  background: white;
-  padding: 22px;
-  border-radius: 12px;
-  margin-bottom: 20px;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
-  gap: 15px;
-}
-
-.card {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px #00000010;
-}
-
-.card h3 {
-  font-size: 15px;
-  color: #52685a;
-}
-
-.number {
-  font-size: 28px;
-  font-weight: bold;
-  color: #176b45;
-}
-
-.section {
-  margin-top: 22px;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #65756a;
-}
-
-@media(max-width:500px) {
-  header h2 {
-    font-size: 19px;
-  }
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f3;color:#20352a}
+header{background:#176b45;color:white;padding:18px}
+.header-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+button{padding:11px 15px;border:0;border-radius:7px;background:#176b45;color:white;cursor:pointer}
+nav button{background:#ffffff25}
+#langBtn{background:white;color:#176b45}
+.container{max-width:1000px;margin:auto;padding:18px}
+.card{background:white;padding:20px;border-radius:12px;margin-bottom:17px;box-shadow:0 2px 8px #00000010}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.number{font-size:28px;color:#176b45;font-weight:bold}
+.page{display:none}
+.page.active{display:block}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 15px;border:1px solid #ccc;border-radius:7px;font-size:15px}
+textarea{min-height:110px}
+footer{text-align:center;padding:20px;color:#66756c}
 </style>
 </head>
 
 <body>
 
 <header>
-
 <div class="header-top">
-<h2 data-en="AI Teacher Feedback"
-    data-am="የመምህራን ግብረመልስ">AI Teacher Feedback</h2>
-
-<button id="langBtn" onclick="toggleLanguage()">
-አማርኛ
-</button>
+<h2 data-en="AI Teacher Feedback" data-am="የመምህራን ግብረመልስ">AI Teacher Feedback</h2>
+<button id="langBtn" onclick="toggleLanguage()">አማርኛ</button>
 </div>
 
 <nav>
-<button data-en="Dashboard"
-data-am="ዋና ማሳያ">Dashboard</button>
-
-<button data-en="My Lessons"
-data-am="የእኔ ትምህርቶች">My Lessons</button>
-
-<button data-en="Self Reflection"
-data-am="ራስ-ግምገማ">Self Reflection</button>
-
-<button data-en="AI Feedback"
-data-am="የAI ግብረመልስ">AI Feedback</button>
-
-<button data-en="Reports"
-data-am="ሪፖርቶች">Reports</button>
+<button onclick="showPage('home')" data-en="Dashboard" data-am="ዋና ማሳያ">Dashboard</button>
+<button onclick="showPage('lessons')" data-en="My Lessons" data-am="የእኔ ትምህርቶች">My Lessons</button>
+<button onclick="showPage('reflection')" data-en="Self Reflection" data-am="ራስ-ግምገማ">Self Reflection</button>
+<button onclick="showPage('feedback')" data-en="AI Feedback" data-am="የAI ግብረመልስ">AI Feedback</button>
+<button onclick="showPage('reports')" data-en="Reports" data-am="ሪፖርቶች">Reports</button>
 </nav>
-
 </header>
 
 <div class="container">
 
-<div class="welcome">
-
-<h2 data-en="Welcome to Teacher Dashboard"
-data-am="ወደ መምህራን ዋና ማሳያ እንኳን ደህና መጡ">
-Welcome to Teacher Dashboard
-</h2>
-
-<p data-en="Improve your teaching through reflection and AI feedback."
-data-am="በራስ-ግምገማና በAI ግብረመልስ የማስተማር ችሎታዎን ያሻሽሉ።">
-Improve your teaching through reflection and AI feedback.
-</p>
-
+<section id="home" class="page active">
+<div class="card">
+<h2 data-en="Welcome to Teacher Dashboard" data-am="ወደ መምህራን ዋና ማሳያ እንኳን ደህና መጡ">Welcome to Teacher Dashboard</h2>
+<p data-en="Improve your teaching through reflection and AI feedback." data-am="በራስ-ግምገማና በAI ግብረመልስ የማስተማር ችሎታዎን ያሻሽሉ።">Improve your teaching through reflection and AI feedback.</p>
 </div>
 
-<h2 data-en="Dashboard Overview"
-data-am="የዋና ማሳያ አጠቃላይ ሁኔታ">
-Dashboard Overview
-</h2>
+<h2 data-en="Dashboard Overview" data-am="የዋና ማሳያ አጠቃላይ ሁኔታ">Dashboard Overview</h2>
 
 <div class="stats">
+<div class="card"><h3 data-en="Total Lessons" data-am="ጠቅላላ ትምህርቶች">Total Lessons</h3><div class="number" id="lessonCount">0</div></div>
+<div class="card"><h3 data-en="Feedback Received" data-am="የተቀበልኩት ግብረመልስ">Feedback Received</h3><div class="number" id="feedbackCount">0</div></div>
+<div class="card"><h3 data-en="Improvement Plans" data-am="የማሻሻያ ዕቅዶች">Improvement Plans</h3><div class="number" id="planCount">0</div></div>
+</div>
+</section>
 
+<section id="lessons" class="page">
 <div class="card">
-<h3 data-en="Total Lessons"
-data-am="ጠቅላላ ትምህርቶች">Total Lessons</h3>
-<div class="number">0</div>
+<h2 data-en="My Lessons" data-am="የእኔ ትምህርቶች">My Lessons</h2>
+<p data-en="Lesson submission module will be added next." data-am="የትምህርት ማስገቢያ ክፍል በቀጣይ ይጨመራል።">Lesson submission module will be added next.</p>
 </div>
+</section>
 
+<section id="reflection" class="page">
 <div class="card">
-<h3 data-en="Feedback Received"
-data-am="የተቀበልኩት ግብረመልስ">Feedback Received</h3>
-<div class="number">0</div>
+<h2 data-en="Self Reflection" data-am="ራስ-ግምገማ">Self Reflection</h2>
+<p data-en="Self-reflection module will be added next." data-am="የራስ-ግምገማ ክፍል በቀጣይ ይጨመራል።">Self-reflection module will be added next.</p>
 </div>
+</section>
 
+<section id="feedback" class="page">
 <div class="card">
-<h3 data-en="Improvement Plans"
-data-am="የማሻሻያ ዕቅዶች">Improvement Plans</h3>
-<div class="number">0</div>
+<h2 data-en="AI Feedback" data-am="የAI ግብረመልስ">AI Feedback</h2>
+<p data-en="AI feedback module will be added next." data-am="የAI ግብረመልስ ክፍል በቀጣይ ይጨመራል።">AI feedback module will be added next.</p>
 </div>
+</section>
 
+<section id="reports" class="page">
+<div class="card">
+<h2 data-en="Reports" data-am="ሪፖርቶች">Reports</h2>
+<p data-en="Reports module will be added next." data-am="የሪፖርት ክፍል በቀጣይ ይጨመራል።">የሪፖርት ክፍል በቀጣይ ይጨመራል።</p>
 </div>
-
-<div class="section card">
-
-<h3 data-en="Main Activities"
-data-am="ዋና ዋና ተግባራት">Main Activities</h3>
-
-<p data-en="1. Submit your daily lesson."
-data-am="1. የዕለቱን ትምህርት ያስገቡ።">
-1. Submit your daily lesson.
-</p>
-
-<p data-en="2. Complete your self-reflection."
-data-am="2. ራስ-ግምገማዎን ያጠናቅቁ።">
-2. Complete your self-reflection.
-</p>
-
-<p data-en="3. Review your AI feedback."
-data-am="3. የAI ግብረመልስዎን ይመልከቱ።">
-3. Review your AI feedback.
-</p>
-
-<p data-en="4. Prepare an improvement plan."
-data-am="4. የማሻሻያ ዕቅድ ያዘጋጁ።">
-4. Prepare an improvement plan.
-</p>
+</section>
 
 </div>
 
-</div>
-
-<footer>
-AI Teacher Feedback System | Version 1.0
-</footer>
+<footer>AI Teacher Feedback System | Version 1.0</footer>
 
 <script>
+let currentLanguage="en";
 
-let currentLanguage = "en";
+function toggleLanguage(){
+currentLanguage=currentLanguage==="en"?"am":"en";
 
-function toggleLanguage() {
+document.querySelectorAll("[data-en]").forEach(element=>{
+element.textContent=element.getAttribute("data-"+currentLanguage);
+});
 
-  currentLanguage =
-    currentLanguage === "en" ? "am" : "en";
+document.getElementById("langBtn").textContent=currentLanguage==="en"?"አማርኛ":"English";
+document.documentElement.lang=currentLanguage;
+}
 
-  document.querySelectorAll("[data-en]").forEach(element => {
+function showPage(pageId){
+document.querySelectorAll(".page").forEach(page=>{
+page.classList.remove("active");
+});
 
-    element.textContent =
-      element.getAttribute("data-" + currentLanguage);
-
-  });
-
-  document.getElementById("langBtn").textContent =
-    currentLanguage === "en" ? "አማርኛ" : "English";
-
-  document.documentElement.lang = currentLanguage;
+document.getElementById(pageId).classList.add("active");
 }
 
 </script>
-
 </body>
 </html>
