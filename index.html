@@ -60,7 +60,8 @@ footer{text-align:center;padding:20px;color:#66756c}
 </div>
 </section>
 
-<section id="lessons" class="page">
+
+  <section id="lessons" class="page">
 <div class="card">
 <h2 data-en="My Lessons" data-am="የእኔ ትምህርቶች">My Lessons</h2>
 <p data-en="Lesson submission module will be added next." data-am="የትምህርት ማስገቢያ ክፍል በቀጣይ ይጨመራል።">Lesson submission module will be added next.</p>
@@ -74,11 +75,68 @@ footer{text-align:center;padding:20px;color:#66756c}
 </div>
 </section>
 
-<section id="feedback" class="page">
+<section id="lessons" class="page">
+
 <div class="card">
-<h2 data-en="AI Feedback" data-am="የAI ግብረመልስ">AI Feedback</h2>
-<p data-en="AI feedback module will be added next." data-am="የAI ግብረመልስ ክፍል በቀጣይ ይጨመራል።">AI feedback module will be added next.</p>
+
+<h2>Lesson Submission / የትምህርት ማስገቢያ</h2>
+
+<form id="lessonForm">
+
+<label>Teacher Name / የመምህር ስም</label>
+<input type="text" id="teacherName" required>
+
+<label>School / ትምህርት ቤት</label>
+<input type="text" id="school" required>
+
+<label>Subject / የትምህርት ዓይነት</label>
+<input type="text" id="subject" required>
+
+<label>Grade / ክፍል</label>
+<select id="grade" required>
+<option value="">Select Grade</option>
+<option>Grade 9</option>
+<option>Grade 10</option>
+<option>Grade 11</option>
+<option>Grade 12</option>
+</select>
+
+<label>Topic / የትምህርቱ ርዕስ</label>
+<input type="text" id="topic" required>
+
+<label>Date / ቀን</label>
+<input type="date" id="lessonDate" required>
+
+<label>Lesson Objectives / የትምህርቱ ዓላማ</label>
+<textarea id="objectives" required></textarea>
+
+<label>Teaching Methods / የማስተማር ዘዴ</label>
+<select id="method" required>
+<option value="">Select Method</option>
+<option>Lecture</option>
+<option>Discussion</option>
+<option>Demonstration</option>
+<option>Group Work</option>
+<option>Practical Work</option>
+<option>Question and Answer</option>
+</select>
+
+<label>Classroom Activities / የክፍል ውስጥ ተግባራት</label>
+<textarea id="activities" required></textarea>
+
+<button type="submit">Save Lesson / ትምህርት መዝግብ</button>
+
+</form>
+
+<p id="lessonMessage"></p>
+
 </div>
+
+<div class="card">
+<h3>Saved Lessons / የተመዘገቡ ትምህርቶች</h3>
+<div id="lessonRecords">No lessons saved yet.</div>
+</div>
+
 </section>
 
 <section id="reports" class="page">
@@ -114,6 +172,114 @@ page.classList.remove("active");
 document.getElementById(pageId).classList.add("active");
 }
 
+// LESSON SUBMISSION SYSTEM
+
+let lessons = JSON.parse(
+  localStorage.getItem("teacherLessons") || "[]"
+);
+
+function displayLessons() {
+
+  const container = document.getElementById("lessonRecords");
+
+  if (!container) return;
+
+  if (lessons.length === 0) {
+    container.textContent = "No lessons saved yet.";
+    return;
+  }
+
+  container.innerHTML = "";
+
+  lessons.forEach((lesson, index) => {
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const title = document.createElement("h3");
+    title.textContent = lesson.topic;
+
+    const details = document.createElement("p");
+
+    details.textContent =
+      "Teacher: " + lesson.teacher +
+      " | School: " + lesson.school +
+      " | Subject: " + lesson.subject +
+      " | Grade: " + lesson.grade +
+      " | Date: " + lesson.date +
+      " | Method: " + lesson.method;
+
+    const removeButton = document.createElement("button");
+    removeButton.textContent = "Delete / ሰርዝ";
+
+    removeButton.onclick = function() {
+      if (confirm("Delete this lesson?")) {
+        lessons.splice(index, 1);
+        localStorage.setItem(
+          "teacherLessons",
+          JSON.stringify(lessons)
+        );
+        displayLessons();
+        updateLessonCount();
+      }
+    };
+
+    card.appendChild(title);
+    card.appendChild(details);
+    card.appendChild(removeButton);
+
+    container.appendChild(card);
+
+  });
+
+}
+
+function updateLessonCount() {
+  const count = document.getElementById("lessonCount");
+
+  if (count) {
+    count.textContent = lessons.length;
+  }
+}
+
+document.getElementById("lessonForm").addEventListener(
+  "submit",
+  function(event) {
+
+    event.preventDefault();
+
+    const lesson = {
+      teacher: document.getElementById("teacherName").value.trim(),
+      school: document.getElementById("school").value.trim(),
+      subject: document.getElementById("subject").value.trim(),
+      grade: document.getElementById("grade").value,
+      topic: document.getElementById("topic").value.trim(),
+      date: document.getElementById("lessonDate").value,
+      objectives: document.getElementById("objectives").value.trim(),
+      method: document.getElementById("method").value,
+      activities: document.getElementById("activities").value.trim()
+    };
+
+    lessons.push(lesson);
+
+    localStorage.setItem(
+      "teacherLessons",
+      JSON.stringify(lessons)
+    );
+
+    document.getElementById("lessonMessage").textContent =
+      "Lesson saved successfully! / ትምህርቱ ተመዝግቧል!";
+
+    document.getElementById("lessonForm").reset();
+
+    displayLessons();
+    updateLessonCount();
+
+  }
+);
+
+displayLessons();
+updateLessonCount();
 </script>
 </body>
 </html>
