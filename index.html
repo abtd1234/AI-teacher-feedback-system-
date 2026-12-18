@@ -195,10 +195,40 @@ Feedback will appear here.
 
 </section>
   <section id="reports" class="page">
+
 <div class="card">
-<h2 data-en="Reports" data-am="ሪፖርቶች">Reports</h2>
-<p data-en="Reports module will be added next." data-am="የሪፖርት ክፍል በቀጣይ ይጨመራል።">የሪፖርት ክፍል በቀጣይ ይጨመራል።</p>
+
+<h2>Improvement Plan / የማሻሻያ ዕቅድ</h2>
+
+<form id="planForm">
+
+<label>Area for Improvement / ማሻሻል የሚፈለገው</label>
+<input type="text" id="planArea" required>
+
+<label>Action to Take / የሚወሰድ እርምጃ</label>
+<textarea id="planAction" required></textarea>
+
+<label>Expected Result / የሚጠበቀው ውጤት</label>
+<textarea id="planResult" required></textarea>
+
+<label>Target Date / የመጨረሻ ቀን</label>
+<input type="date" id="planDate" required>
+
+<button type="submit">
+Save Improvement Plan / ዕቅዱን መዝግብ
+</button>
+
+</form>
+
+<p id="planMessage"></p>
+
 </div>
+
+<div class="card">
+<h3>Saved Plans / የተመዘገቡ ዕቅዶች</h3>
+<div id="planRecords"></div>
+</div>
+
 </section>
 
 </div>
@@ -440,6 +470,82 @@ function generateFeedback() {
 
   result.textContent = feedback;
 }
+// IMPROVEMENT PLAN SYSTEM
+
+let plans = JSON.parse(
+  localStorage.getItem("teacherPlans") || "[]"
+);
+
+function displayPlans() {
+  const container = document.getElementById("planRecords");
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  plans.forEach((plan, index) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const title = document.createElement("h3");
+    title.textContent = plan.area;
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Action: " + plan.action +
+      " | Expected Result: " + plan.result +
+      " | Target Date: " + plan.date;
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete / ሰርዝ";
+
+    deleteButton.onclick = function() {
+      plans.splice(index, 1);
+
+      localStorage.setItem(
+        "teacherPlans",
+        JSON.stringify(plans)
+      );
+
+      displayPlans();
+    };
+
+    card.appendChild(title);
+    card.appendChild(details);
+    card.appendChild(deleteButton);
+
+    container.appendChild(card);
+  });
+}
+
+const planForm = document.getElementById("planForm");
+
+if (planForm) {
+  planForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const plan = {
+      area: document.getElementById("planArea").value.trim(),
+      action: document.getElementById("planAction").value.trim(),
+      result: document.getElementById("planResult").value.trim(),
+      date: document.getElementById("planDate").value
+    };
+
+    plans.push(plan);
+
+    localStorage.setItem(
+      "teacherPlans",
+      JSON.stringify(plans)
+    );
+
+    document.getElementById("planMessage").textContent =
+      "Plan saved successfully! / ዕቅዱ ተመዝግቧል!";
+
+    planForm.reset();
+    displayPlans();
+  });
+}
+
+displayPlans();
 </script>
 </body>
 </html>
