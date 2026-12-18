@@ -21,43 +21,103 @@ body {
 header {
   background: #176b45;
   color: white;
-  padding: 25px 15px;
-  text-align: center;
+  padding: 18px;
 }
 
-header h1 {
-  margin: 5px;
-  font-size: 25px;
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+header h2 {
+  margin: 0;
+}
+
+button {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 7px;
+  background: #176b45;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+#langBtn {
+  background: white;
+  color: #176b45;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+nav button {
+  background: #ffffff25;
+}
+
+nav button:hover {
+  background: #ffffff45;
 }
 
 .container {
-  max-width: 800px;
-  margin: 25px auto;
-  padding: 15px;
+  max-width: 1000px;
+  margin: auto;
+  padding: 18px;
+}
+
+.welcome {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+  gap: 15px;
 }
 
 .card {
   background: white;
-  padding: 22px;
-  margin-bottom: 18px;
+  padding: 20px;
   border-radius: 12px;
-  box-shadow: 0 2px 8px #00000012;
+  box-shadow: 0 2px 8px #00000010;
 }
 
-button {
-  background: #176b45;
-  color: white;
-  padding: 12px 20px;
-  border: none;
-  border-radius: 7px;
-  font-size: 16px;
-  cursor: pointer;
+.card h3 {
+  font-size: 15px;
+  color: #52685a;
+}
+
+.number {
+  font-size: 28px;
+  font-weight: bold;
+  color: #176b45;
+}
+
+.section {
+  margin-top: 22px;
 }
 
 footer {
   text-align: center;
-  padding: 20px;
-  color: #66756c;
+  padding: 25px;
+  color: #65756a;
+}
+
+@media(max-width:500px) {
+  header h2 {
+    font-size: 19px;
+  }
 }
 </style>
 </head>
@@ -65,48 +125,134 @@ footer {
 <body>
 
 <header>
-  <h1>AI Teacher Feedback</h1>
-  <p>የመምህራን ግብረመልስና ማሻሻያ ሥርዓት</p>
+
+<div class="header-top">
+<h2 data-en="AI Teacher Feedback"
+    data-am="የመምህራን ግብረመልስ">AI Teacher Feedback</h2>
+
+<button id="langBtn" onclick="toggleLanguage()">
+አማርኛ
+</button>
+</div>
+
+<nav>
+<button data-en="Dashboard"
+data-am="ዋና ማሳያ">Dashboard</button>
+
+<button data-en="My Lessons"
+data-am="የእኔ ትምህርቶች">My Lessons</button>
+
+<button data-en="Self Reflection"
+data-am="ራስ-ግምገማ">Self Reflection</button>
+
+<button data-en="AI Feedback"
+data-am="የAI ግብረመልስ">AI Feedback</button>
+
+<button data-en="Reports"
+data-am="ሪፖርቶች">Reports</button>
+</nav>
+
 </header>
 
 <div class="container">
 
-  <div class="card">
-    <h2>Welcome / እንኳን ደህና መጡ</h2>
-    <p>
-      Improve teaching quality through
-      AI feedback and self-reflection.
-    </p>
-    <p>
-      በAI ግብረመልስና በራስ-ግምገማ
-      የማስተማር ጥራትን ማሻሻል።
-    </p>
-  </div>
+<div class="welcome">
 
-  <div class="card">
-    <h3>Project Status / የፕሮጀክት ሁኔታ</h3>
-    <p>Project successfully started.</p>
-    <p>ፕሮጀክቱ በተሳካ ሁኔታ ተጀምሯል።</p>
-  </div>
+<h2 data-en="Welcome to Teacher Dashboard"
+data-am="ወደ መምህራን ዋና ማሳያ እንኳን ደህና መጡ">
+Welcome to Teacher Dashboard
+</h2>
 
-  <div class="card">
-    <h3>Our Main Features</h3>
-    <ul>
-      <li>Teacher Dashboard</li>
-      <li>Lesson Submission</li>
-      <li>Self Reflection</li>
-      <li>AI Feedback</li>
-      <li>Improvement Plan</li>
-      <li>Reports</li>
-    </ul>
-  </div>
+<p data-en="Improve your teaching through reflection and AI feedback."
+data-am="በራስ-ግምገማና በAI ግብረመልስ የማስተማር ችሎታዎን ያሻሽሉ።">
+Improve your teaching through reflection and AI feedback.
+</p>
+
+</div>
+
+<h2 data-en="Dashboard Overview"
+data-am="የዋና ማሳያ አጠቃላይ ሁኔታ">
+Dashboard Overview
+</h2>
+
+<div class="stats">
+
+<div class="card">
+<h3 data-en="Total Lessons"
+data-am="ጠቅላላ ትምህርቶች">Total Lessons</h3>
+<div class="number">0</div>
+</div>
+
+<div class="card">
+<h3 data-en="Feedback Received"
+data-am="የተቀበልኩት ግብረመልስ">Feedback Received</h3>
+<div class="number">0</div>
+</div>
+
+<div class="card">
+<h3 data-en="Improvement Plans"
+data-am="የማሻሻያ ዕቅዶች">Improvement Plans</h3>
+<div class="number">0</div>
+</div>
+
+</div>
+
+<div class="section card">
+
+<h3 data-en="Main Activities"
+data-am="ዋና ዋና ተግባራት">Main Activities</h3>
+
+<p data-en="1. Submit your daily lesson."
+data-am="1. የዕለቱን ትምህርት ያስገቡ።">
+1. Submit your daily lesson.
+</p>
+
+<p data-en="2. Complete your self-reflection."
+data-am="2. ራስ-ግምገማዎን ያጠናቅቁ።">
+2. Complete your self-reflection.
+</p>
+
+<p data-en="3. Review your AI feedback."
+data-am="3. የAI ግብረመልስዎን ይመልከቱ።">
+3. Review your AI feedback.
+</p>
+
+<p data-en="4. Prepare an improvement plan."
+data-am="4. የማሻሻያ ዕቅድ ያዘጋጁ።">
+4. Prepare an improvement plan.
+</p>
+
+</div>
 
 </div>
 
 <footer>
-  AI Teacher Feedback System
-  <p>Version 1.0</p>
+AI Teacher Feedback System | Version 1.0
 </footer>
+
+<script>
+
+let currentLanguage = "en";
+
+function toggleLanguage() {
+
+  currentLanguage =
+    currentLanguage === "en" ? "am" : "en";
+
+  document.querySelectorAll("[data-en]").forEach(element => {
+
+    element.textContent =
+      element.getAttribute("data-" + currentLanguage);
+
+  });
+
+  document.getElementById("langBtn").textContent =
+    currentLanguage === "en" ? "አማርኛ" : "English";
+
+  document.documentElement.lang = currentLanguage;
+}
+
+</script>
 
 </body>
 </html>
