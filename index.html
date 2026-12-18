@@ -68,11 +68,47 @@ footer{text-align:center;padding:20px;color:#66756c}
 </div>
 </section>
 
-<section id="reflection" class="page">
+  <section id="reflection" class="page">
+
 <div class="card">
-<h2 data-en="Self Reflection" data-am="ራስ-ግምገማ">Self Reflection</h2>
-<p data-en="Self-reflection module will be added next." data-am="የራስ-ግምገማ ክፍል በቀጣይ ይጨመራል።">Self-reflection module will be added next.</p>
+
+<h2>Teacher Self-Reflection / ራስን መገምገም</h2>
+
+<form id="reflectionForm">
+
+<label>Lesson Topic / የትምህርት ርዕስ</label>
+<input type="text" id="reflectionTopic" required>
+
+<label>Did students understand the lesson? / ተማሪዎች ትምህርቱን ተረድተዋል?</label>
+<select id="understanding" required>
+<option value="">Select</option>
+<option>Yes</option>
+<option>Partially</option>
+<option>No</option>
+</select>
+
+<label>What went well? / ጥሩ የነበረው ምንድን ነው?</label>
+<textarea id="wentWell" required></textarea>
+
+<label>What challenges did you face? / ያጋጠመህ ችግር</label>
+<textarea id="challenges" required></textarea>
+
+<label>What will you improve next time? / በቀጣይ ምን ታሻሽላለህ?</label>
+<textarea id="improvement" required></textarea>
+
+<button type="submit">Save Reflection / መዝግብ</button>
+
+</form>
+
+<p id="reflectionMessage"></p>
+
 </div>
+
+<div class="card">
+<h3>Saved Reflections / የተመዘገቡ ግምገማዎች</h3>
+<div id="reflectionRecords"></div>
+</div>
+
 </section>
 
 <section id="lessons" class="page">
@@ -280,6 +316,67 @@ document.getElementById("lessonForm").addEventListener(
 
 displayLessons();
 updateLessonCount();
+  // TEACHER SELF-REFLECTION
+
+let reflections = JSON.parse(
+  localStorage.getItem("teacherReflections") || "[]"
+);
+
+function displayReflections() {
+  const container = document.getElementById("reflectionRecords");
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  reflections.forEach((item, index) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const title = document.createElement("h3");
+    title.textContent = item.topic;
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Understanding: " + item.understanding +
+      " | Challenges: " + item.challenges +
+      " | Improvement: " + item.improvement;
+
+    card.appendChild(title);
+    card.appendChild(details);
+    container.appendChild(card);
+  });
+}
+
+const reflectionForm = document.getElementById("reflectionForm");
+
+if (reflectionForm) {
+  reflectionForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const item = {
+      topic: document.getElementById("reflectionTopic").value.trim(),
+      understanding: document.getElementById("understanding").value,
+      wentWell: document.getElementById("wentWell").value.trim(),
+      challenges: document.getElementById("challenges").value.trim(),
+      improvement: document.getElementById("improvement").value.trim()
+    };
+
+    reflections.push(item);
+
+    localStorage.setItem(
+      "teacherReflections",
+      JSON.stringify(reflections)
+    );
+
+    document.getElementById("reflectionMessage").textContent =
+      "Reflection saved successfully! / ግምገማው ተመዝግቧል!";
+
+    reflectionForm.reset();
+    displayReflections();
+  });
+}
+
+displayReflections();
 </script>
 </body>
 </html>
