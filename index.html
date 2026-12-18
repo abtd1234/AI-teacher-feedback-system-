@@ -194,6 +194,46 @@ Feedback will appear here.
 </div>
 
 </section>
+  <section id="users" class="page">
+
+<div class="card">
+
+<h2>User Management / የተጠቃሚ አስተዳደር</h2>
+
+<form id="userForm">
+
+<label>Full Name / ሙሉ ስም</label>
+<input type="text" id="userName" required>
+
+<label>Username / የተጠቃሚ ስም</label>
+<input type="text" id="newUsername" required>
+
+<label>Password / የይለፍ ቃል</label>
+<input type="password" id="newPassword" required>
+
+<label>User Role / የተጠቃሚ ደረጃ</label>
+<select id="newUserRole" required>
+<option value="">Select Role</option>
+<option>Teacher</option>
+<option>Supervisor</option>
+<option>School Admin</option>
+<option>Regional Admin</option>
+</select>
+
+<button type="submit">Create User / ተጠቃሚ ፍጠር</button>
+
+</form>
+
+<p id="userMessage"></p>
+
+</div>
+
+<div class="card">
+<h3>Registered Users / የተመዘገቡ ተጠቃሚዎች</h3>
+<div id="userRecords"></div>
+</div>
+
+</section>
   <section id="reports" class="page">
 
 <div class="card">
@@ -580,6 +620,75 @@ function updateDashboard() {
 }
 
 updateDashboard(); 
+ // USER MANAGEMENT SYSTEM
+
+let users = JSON.parse(
+  localStorage.getItem("teacherUsers") || "[]"
+);
+
+function displayUsers() {
+
+  const container = document.getElementById("userRecords");
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  users.forEach((user, index) => {
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const info = document.createElement("p");
+    info.textContent =
+      user.name + " | " +
+      user.username + " | " +
+      user.role;
+
+    card.appendChild(info);
+    container.appendChild(card);
+
+  });
+}
+
+const userForm = document.getElementById("userForm");
+
+if (userForm) {
+
+  userForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const user = {
+      name: document.getElementById("userName").value.trim(),
+      username: document.getElementById("newUsername").value.trim(),
+      password: document.getElementById("newPassword").value,
+      role: document.getElementById("newUserRole").value
+    };
+
+    if (users.some(u => u.username === user.username)) {
+      document.getElementById("userMessage").textContent =
+        "Username already exists!";
+      return;
+    }
+
+    users.push(user);
+
+    localStorage.setItem(
+      "teacherUsers",
+      JSON.stringify(users)
+    );
+
+    document.getElementById("userMessage").textContent =
+      "User created successfully!";
+
+    userForm.reset();
+    displayUsers();
+
+  });
+
+}
+
+displayUsers(); 
 </script>
 </body>
 </html>
