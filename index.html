@@ -666,8 +666,8 @@ function updateDashboard() {
 updateDashboard(); 
  // USER MANAGEMENT SYSTEM
 
-let users = JSON.parse(
-  localStorage.getItem("teacherUsers") || "[]"
+let admin = users.find(
+  user => user.username.trim().toLowerCase() === "teacher1"
 );
 // PROMOTE TEST ADMIN
 
