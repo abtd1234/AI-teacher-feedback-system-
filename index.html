@@ -320,7 +320,10 @@ document.documentElement.lang=currentLanguage;
 
 function showPage(pageId) {
 
-  const role = localStorage.getItem("teacherUserRole");
+ const role = localStorage.getItem("teacherUserRole");
+
+console.log("CURRENT ROLE:", role);
+console.log("LOGGED USER:", localStorage.getItem("loggedInUser"));
 
   const permissions = {
     "Teacher": ["home", "lessons", "reflection", "feedback", "reports"],
