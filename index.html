@@ -842,6 +842,11 @@ if (teacher) {
     JSON.stringify(savedUsers)
   );
 }
+ // UPDATE CURRENT TEST ADMIN ROLE
+
+if (localStorage.getItem("loggedInUser") === "teacher1") {
+  localStorage.setItem("teacherUserRole", "Regional Admin");
+}
 </script>
 </body>
 </html>
