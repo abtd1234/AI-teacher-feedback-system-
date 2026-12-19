@@ -669,6 +669,20 @@ updateDashboard();
 let users = JSON.parse(
   localStorage.getItem("teacherUsers") || "[]"
 );
+// PROMOTE TEST ADMIN
+
+let admin = users.find(
+  user => user.username === "teacher1"
+);
+
+if (admin) {
+  admin.role = "Regional Admin";
+
+  localStorage.setItem(
+    "teacherUsers",
+    JSON.stringify(users)
+  );
+}  
 
 function displayUsers() {
 
