@@ -740,6 +740,49 @@ function checkUserPermission(page) {
 
   return true;
 }
+  // LOGIN SYSTEM - PROTOTYPE ONLY
+
+const loginForm = document.getElementById("loginForm");
+
+if (loginForm) {
+  loginForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const username =
+      document.getElementById("loginUsername").value.trim();
+
+    const password =
+      document.getElementById("loginPassword").value;
+
+    const savedUsers = JSON.parse(
+      localStorage.getItem("teacherUsers") || "[]"
+    );
+
+    const matchedUser = savedUsers.find(function(user) {
+      return user.username === username &&
+             user.password === password;
+    });
+
+    const message = document.getElementById("loginMessage");
+
+    if (!matchedUser) {
+      message.textContent =
+        "Incorrect username or password. / የተሳሳተ መረጃ።";
+      return;
+    }
+
+    localStorage.setItem("teacherUserRole", matchedUser.role);
+    localStorage.setItem("loggedInUser", matchedUser.username);
+
+    document.querySelectorAll(".page").forEach(function(page) {
+      page.classList.remove("active");
+    });
+
+    document.getElementById("home").classList.add("active");
+
+    message.textContent = "Login successful!";
+  });
+}
 </script>
 </body>
 </html>
