@@ -803,10 +803,10 @@ if (loginForm) {
 }
 // LOGOUT SYSTEM
 
+// LOGOUT
 function logout() {
-
-  localStorage.removeItem("teacherUserRole");
   localStorage.removeItem("loggedInUser");
+  localStorage.removeItem("teacherUserRole");
 
   document.querySelectorAll(".page").forEach(function(page) {
     page.classList.remove("active");
@@ -814,7 +814,12 @@ function logout() {
 
   document.getElementById("login").classList.add("active");
 
-}  
+  document.getElementById("loginUsername").value = "";
+  document.getElementById("loginPassword").value = "";
+
+  document.getElementById("loginMessage").textContent =
+    "You have logged out successfully.";
+}
  // TEMPORARY ADMIN ROLE UPDATE
 
 let savedUsers = JSON.parse(
