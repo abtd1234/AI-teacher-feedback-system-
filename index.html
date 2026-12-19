@@ -822,46 +822,6 @@ function logout() {
   document.getElementById("loginMessage").textContent =
     "You have logged out successfully.";
 }
- // UPDATE CURRENT TEST ADMIN ROLE
-
-if (localStorage.getItem("loggedInUser") === "teacher1") {
-  localStorage.setItem("teacherUserRole", "Regional Admin");
-}
- // TEMPORARY TEST ROLE UPDATE
-let savedUsers = JSON.parse(
-  localStorage.getItem("teacherUsers") || "[]"
-);
-
-let teacher = savedUsers.find(
-  user => user.username === "teacher1"
-);
-
-if (teacher) {
-  teacher.role = "Regional Admin";
-
-  localStorage.setItem(
-    "teacherUsers",
-    JSON.stringify(savedUsers)
-  );
-} 
- // TEMPORARY TEST ADMIN ROLE
-
-let savedUsers = JSON.parse(
-  localStorage.getItem("teacherUsers") || "[]"
-);
-
-let adminUser = savedUsers.find(
-  user => user.username === "teacher1"
-);
-
-if (adminUser) {
-  adminUser.role = "Regional Admin";
-
-  localStorage.setItem(
-    "teacherUsers",
-    JSON.stringify(savedUsers)
-  );
-} 
 </script>
 </body>
 </html>
