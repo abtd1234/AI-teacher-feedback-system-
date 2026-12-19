@@ -318,12 +318,36 @@ document.getElementById("langBtn").textContent=currentLanguage==="en"?"አማር
 document.documentElement.lang=currentLanguage;
 }
 
-function showPage(pageId){
-document.querySelectorAll(".page").forEach(page=>{
-page.classList.remove("active");
-});
+function showPage(pageId) {
 
-document.getElementById(pageId).classList.add("active");
+  const role = localStorage.getItem("teacherUserRole");
+
+  const permissions = {
+    "Teacher": ["home", "lessons", "reflection", "feedback", "reports"],
+    "Supervisor": ["home", "lessons", "reflection", "feedback", "reports"],
+    "School Admin": ["home", "lessons", "reflection", "feedback", "reports", "users"],
+    "Regional Admin": ["home", "lessons", "reflection", "feedback", "reports", "users"]
+  };
+
+  if (!role) {
+    alert("Please login first.");
+    return;
+  }
+
+  if (!permissions[role] || !permissions[role].includes(pageId)) {
+    alert("Access denied / ፈቃድ የለዎትም።");
+    return;
+  }
+
+  document.querySelectorAll(".page").forEach(function(page) {
+    page.classList.remove("active");
+  });
+
+  const selectedPage = document.getElementById(pageId);
+
+  if (selectedPage) {
+    selectedPage.classList.add("active");
+  }
 }
 
 // LESSON SUBMISSION SYSTEM
