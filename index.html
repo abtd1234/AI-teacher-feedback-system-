@@ -40,12 +40,38 @@ footer{text-align:center;padding:20px;color:#66756c}
 <button onclick="showPage('reflection')" data-en="Self Reflection" data-am="ራስ-ግምገማ">Self Reflection</button>
 <button onclick="showPage('feedback')" data-en="AI Feedback" data-am="የAI ግብረመልስ">AI Feedback</button>
 <button onclick="showPage('reports')" data-en="Reports" data-am="ሪፖርቶች">Reports</button>
+<button onclick="showPage('users')">
+User Management / ተጠቃሚዎች
+</button>
 </nav>
 </header>
 
 <div class="container">
 
-<section id="home" class="page active">
+<section id="login" class="page">
+
+<div class="card">
+
+<h2>Login / መግቢያ</h2>
+
+<form id="loginForm">
+
+<label>Username</label>
+<input type="text" id="loginUsername" required>
+
+<label>Password</label>
+<input type="password" id="loginPassword" required>
+
+<button type="submit">Login / ግባ</button>
+
+</form>
+
+<p id="loginMessage"></p>
+
+</div>
+
+</section>
+  <section id="home" class="page active">
 <div class="card">
 <h2 data-en="Welcome to Teacher Dashboard" data-am="ወደ መምህራን ዋና ማሳያ እንኳን ደህና መጡ">Welcome to Teacher Dashboard</h2>
 <p data-en="Improve your teaching through reflection and AI feedback." data-am="በራስ-ግምገማና በAI ግብረመልስ የማስተማር ችሎታዎን ያሻሽሉ።">Improve your teaching through reflection and AI feedback.</p>
@@ -689,6 +715,31 @@ if (userForm) {
 }
 
 displayUsers(); 
+// USER ROLE PERMISSIONS
+
+function checkUserPermission(page) {
+
+  const role = localStorage.getItem("teacherUserRole");
+
+  const permissions = {
+    "Teacher": ["home", "lessons", "reflection", "feedback", "reports"],
+    "Supervisor": ["home", "lessons", "reflection", "feedback", "reports"],
+    "School Admin": ["home", "lessons", "reflection", "feedback", "reports", "users"],
+    "Regional Admin": ["home", "lessons", "reflection", "feedback", "reports", "users"]
+  };
+
+  if (!role) {
+    alert("Please login first.");
+    return false;
+  }
+
+  if (!permissions[role] || !permissions[role].includes(page)) {
+    alert("Access denied / ፈቃድ የለዎትም።");
+    return false;
+  }
+
+  return true;
+}
 </script>
 </body>
 </html>
