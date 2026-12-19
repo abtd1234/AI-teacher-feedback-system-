@@ -35,23 +35,19 @@ footer{text-align:center;padding:20px;color:#66756c}
 </div>
 
 <nav>
-<button onclick="showPage('home')" data-en="Dashboard" data-am="ዋና ማሳያ">Dashboard</button>
-<button onclick="showPage('lessons')" data-en="My Lessons" data-am="የእኔ ትምህርቶች">My Lessons</button>
-<button onclick="showPage('reflection')" data-en="Self Reflection" data-am="ራስ-ግምገማ">Self Reflection</button>
-<button onclick="showPage('feedback')" data-en="AI Feedback" data-am="የAI ግብረመልስ">AI Feedback</button>
-<button onclick="showPage('reports')" data-en="Reports" data-am="ሪፖርቶች">Reports</button>
-<button onclick="showPage('users')">
-User Management / ተጠቃሚዎች
- <button onclick="logout()">
-  Logout / ውጣ
-</button> 
-</button>
+<button onclick="showPage('home')">Dashboard</button>
+<button onclick="showPage('lessons')">My Lessons</button>
+<button onclick="showPage('reflection')">Self Reflection</button>
+<button onclick="showPage('feedback')">AI Feedback</button>
+<button onclick="showPage('reports')">Reports</button>
+<button onclick="showPage('users')">User Management</button>
+<button onclick="logout()">Logout</button>
 </nav>
 </header>
 
 <div class="container">
 
-<section id="login" class="page active"
+<section id="login" class="page active">
 
 <div class="card">
 
@@ -86,14 +82,6 @@ User Management / ተጠቃሚዎች
 <div class="card"><h3 data-en="Total Lessons" data-am="ጠቅላላ ትምህርቶች">Total Lessons</h3><div class="number" id="lessonCount">0</div></div>
 <div class="card"><h3 data-en="Feedback Received" data-am="የተቀበልኩት ግብረመልስ">Feedback Received</h3><div class="number" id="feedbackCount">0</div></div>
 <div class="card"><h3 data-en="Improvement Plans" data-am="የማሻሻያ ዕቅዶች">Improvement Plans</h3><div class="number" id="planCount">0</div></div>
-</div>
-</section>
-
-
-  <section id="lessons" class="page">
-<div class="card">
-<h2 data-en="My Lessons" data-am="የእኔ ትምህርቶች">My Lessons</h2>
-<p data-en="Lesson submission module will be added next." data-am="የትምህርት ማስገቢያ ክፍል በቀጣይ ይጨመራል።">Lesson submission module will be added next.</p>
 </div>
 </section>
 
