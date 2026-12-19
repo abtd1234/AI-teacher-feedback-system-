@@ -843,6 +843,23 @@ if (teacher) {
 if (localStorage.getItem("loggedInUser") === "teacher1") {
   localStorage.setItem("teacherUserRole", "Regional Admin");
 }
+ // TEMPORARY TEST ROLE UPDATE
+let savedUsers = JSON.parse(
+  localStorage.getItem("teacherUsers") || "[]"
+);
+
+let teacher = savedUsers.find(
+  user => user.username === "teacher1"
+);
+
+if (teacher) {
+  teacher.role = "Regional Admin";
+
+  localStorage.setItem(
+    "teacherUsers",
+    JSON.stringify(savedUsers)
+  );
+} 
 </script>
 </body>
 </html>
