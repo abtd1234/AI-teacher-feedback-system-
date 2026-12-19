@@ -824,6 +824,24 @@ function logout() {
   document.getElementById("login").classList.add("active");
 
 }  
+ // TEMPORARY ADMIN ROLE UPDATE
+
+let savedUsers = JSON.parse(
+  localStorage.getItem("teacherUsers") || "[]"
+);
+
+let teacher = savedUsers.find(
+  user => user.username === "teacher1"
+);
+
+if (teacher) {
+  teacher.role = "Regional Admin";
+
+  localStorage.setItem(
+    "teacherUsers",
+    JSON.stringify(savedUsers)
+  );
+}
 </script>
 </body>
 </html>
