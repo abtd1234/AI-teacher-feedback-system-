@@ -788,9 +788,11 @@ if (loginForm) {
         "Incorrect username or password. / የተሳሳተ መረጃ።";
       return;
     }
-
+    
     localStorage.setItem("teacherUserRole", matchedUser.role);
     localStorage.setItem("loggedInUser", matchedUser.username);
+   console.log("LOGIN ROLE:", matchedUser.role);
+console.log("SAVED ROLE:", localStorage.getItem("teacherUserRole")); 
 
     document.querySelectorAll(".page").forEach(function(page) {
       page.classList.remove("active");
