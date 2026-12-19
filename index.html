@@ -42,6 +42,9 @@ footer{text-align:center;padding:20px;color:#66756c}
 <button onclick="showPage('reports')" data-en="Reports" data-am="ሪፖርቶች">Reports</button>
 <button onclick="showPage('users')">
 User Management / ተጠቃሚዎች
+ <button onclick="logout()">
+  Logout / ውጣ
+</button> 
 </button>
 </nav>
 </header>
@@ -783,6 +786,20 @@ if (loginForm) {
     message.textContent = "Login successful!";
   });
 }
+// LOGOUT SYSTEM
+
+function logout() {
+
+  localStorage.removeItem("teacherUserRole");
+  localStorage.removeItem("loggedInUser");
+
+  document.querySelectorAll(".page").forEach(function(page) {
+    page.classList.remove("active");
+  });
+
+  document.getElementById("login").classList.add("active");
+
+}  
 </script>
 </body>
 </html>
