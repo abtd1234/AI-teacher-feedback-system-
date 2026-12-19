@@ -844,6 +844,24 @@ if (teacher) {
     JSON.stringify(savedUsers)
   );
 } 
+ // TEMPORARY TEST ADMIN ROLE
+
+let savedUsers = JSON.parse(
+  localStorage.getItem("teacherUsers") || "[]"
+);
+
+let adminUser = savedUsers.find(
+  user => user.username === "teacher1"
+);
+
+if (adminUser) {
+  adminUser.role = "Regional Admin";
+
+  localStorage.setItem(
+    "teacherUsers",
+    JSON.stringify(savedUsers)
+  );
+} 
 </script>
 </body>
 </html>
