@@ -282,6 +282,15 @@ Save Improvement Plan / ዕቅዱን መዝግብ
 </div>
 
 <div class="card">
+  <h3>Reports Summary / የሪፖርት ማጠቃለያ</h3>
+
+  <p>Total Lessons: <span id="reportLessonCount">0</span></p>
+
+  <p>Total Reflections: <span id="reportReflectionCount">0</span></p>
+
+  <p>Total Improvement Plans: <span id="reportPlanCount">0</span></p>
+</div>
+    <div class="card">
 <h3>Saved Plans / የተመዘገቡ ዕቅዶች</h3>
 <div id="planRecords"></div>
 </div>
@@ -851,6 +860,9 @@ function showPage(pageId) {
   });
 
   document.getElementById(pageId).classList.add("active");
+if (pageId === "reports") {
+  updateReportsSummary();
+}  
 }
 
 // LOGOUT
@@ -869,6 +881,29 @@ function logout() {
 
   document.getElementById("loginMessage").textContent =
     "You have logged out successfully.";
+} 
+ function updateReportsSummary() {
+
+  const lessons = JSON.parse(
+    localStorage.getItem("teacherLessons") || "[]"
+  );
+
+  const reflections = JSON.parse(
+    localStorage.getItem("teacherReflections") || "[]"
+  );
+
+  const plans = JSON.parse(
+    localStorage.getItem("teacherPlans") || "[]"
+  );
+
+  document.getElementById("reportLessonCount").textContent =
+    lessons.length;
+
+  document.getElementById("reportReflectionCount").textContent =
+    reflections.length;
+
+  document.getElementById("reportPlanCount").textContent =
+    plans.length;
 } 
 </script>
 </body>
