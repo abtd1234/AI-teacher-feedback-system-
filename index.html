@@ -289,6 +289,9 @@ Save Improvement Plan / ዕቅዱን መዝግብ
 <h3>Reflection Details / የራስ ግምገማ ዝርዝር</h3>
 <div id="reportReflectionDetails"></div>
 
+<h3>Improvement Plan Details / የማሻሻያ ዕቅድ ዝርዝር</h3>
+<div id="reportPlanDetails"></div>
+
   <p>Total Lessons: <span id="reportLessonCount">0</span></p>
 
   <p>Total Reflections: <span id="reportReflectionCount">0</span></p>
@@ -901,7 +904,6 @@ function logout() {
     localStorage.getItem("teacherPlans") || "[]"
   );
 
-  // UPDATE COUNTS
   document.getElementById("reportLessonCount").textContent =
     lessons.length;
 
@@ -911,41 +913,78 @@ function logout() {
   document.getElementById("reportPlanCount").textContent =
     plans.length;
 
-  // SHOW LESSON DETAILS
+  // LESSON TABLE
   const lessonBox = document.getElementById("reportLessonDetails");
 
-  lessonBox.innerHTML = "";
+  lessonBox.innerHTML = `
+    <table border="1" cellpadding="8" cellspacing="0" width="100%">
+      <tr>
+        <th>Teacher</th>
+        <th>School</th>
+        <th>Subject</th>
+        <th>Grade</th>
+        <th>Topic</th>
+        <th>Date</th>
+      </tr>
+      ${lessons.map(lesson => `
+        <tr>
+          <td>${lesson.teacher || ""}</td>
+          <td>${lesson.school || ""}</td>
+          <td>${lesson.subject || ""}</td>
+          <td>${lesson.grade || ""}</td>
+          <td>${lesson.topic || ""}</td>
+          <td>${lesson.date || ""}</td>
+        </tr>
+      `).join("")}
+    </table>
+  `;
 
-  lessons.forEach((lesson, index) => {
-
-    const item = document.createElement("p");
-
-    item.textContent =
-      "Lesson " + (index + 1) + ": " +
-      JSON.stringify(lesson);
-
-    lessonBox.appendChild(item);
-
-  });
-
-  // SHOW REFLECTION DETAILS
+  // REFLECTION TABLE
   const reflectionBox =
     document.getElementById("reportReflectionDetails");
 
-  reflectionBox.innerHTML = "";
+  reflectionBox.innerHTML = `
+    <table border="1" cellpadding="8" cellspacing="0" width="100%">
+      <tr>
+        <th>Topic</th>
+        <th>Understanding</th>
+        <th>Went Well</th>
+        <th>Challenges</th>
+        <th>Improvement</th>
+      </tr>
+      ${reflections.map(item => `
+        <tr>
+          <td>${item.topic || ""}</td>
+          <td>${item.understanding || ""}</td>
+          <td>${item.wentWell || ""}</td>
+          <td>${item.challenges || ""}</td>
+          <td>${item.improvement || ""}</td>
+        </tr>
+      `).join("")}
+    </table>
+  `;
 
-  reflections.forEach((reflection, index) => {
+  // IMPROVEMENT PLAN TABLE
+  const planBox = document.getElementById("reportPlanDetails");
 
-    const item = document.createElement("p");
-
-    item.textContent =
-      "Reflection " + (index + 1) + ": " +
-      JSON.stringify(reflection);
-
-    reflectionBox.appendChild(item);
-
-  });
-
+  planBox.innerHTML = `
+    <table border="1" cellpadding="8" cellspacing="0" width="100%">
+      <tr>
+        <th>Area</th>
+        <th>Action</th>
+        <th>Expected Result</th>
+        <th>Target Date</th>
+      </tr>
+      ${plans.map(plan => `
+        <tr>
+          <td>${plan.area || ""}</td>
+          <td>${plan.action || ""}</td>
+          <td>${plan.result || ""}</td>
+          <td>${plan.date || ""}</td>
+        </tr>
+      `).join("")}
+    </table>
+  `;
 }
 </script>
 </body>
