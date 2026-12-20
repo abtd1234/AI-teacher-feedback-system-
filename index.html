@@ -669,11 +669,6 @@ updateDashboard();
 let admin = users.find(
   user => user.username.trim().toLowerCase() === "teacher1"
 );
-// USERS DATABASE
-
-let users = JSON.parse(
-  localStorage.getItem("teacherUsers") || "[]"
-);  
 // CREATE FIRST ADMIN ACCOUNT
 
 if (!users.some(user => user.username === "teacher1")) {
