@@ -823,6 +823,11 @@ console.log("SAVED ROLE:", localStorage.getItem("teacherUserRole"));
     alert("Login successful! Your role is: " + matchedUser.role);
   });
 }
+ console.log("ALL USERS:", users);
+console.log(
+  "ADMIN EXISTS:",
+  users.some(user => user.username === "teacher1")
+); 
 // LOGOUT SYSTEM
 
 // LOGOUT
