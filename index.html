@@ -666,10 +666,11 @@ function updateDashboard() {
 updateDashboard(); 
  // USER MANAGEMENT SYSTEM
 
-let admin = users.find(
-  user => user.username.trim().toLowerCase() === "teacher1"
+let users = JSON.parse(
+  localStorage.getItem("teacherUsers") || "[]"
 );
-// CREATE FIRST ADMIN ACCOUNT
+
+// CREATE FIRST ADMIN
 
 if (!users.some(user => user.username === "teacher1")) {
 
@@ -684,7 +685,7 @@ if (!users.some(user => user.username === "teacher1")) {
     "teacherUsers",
     JSON.stringify(users)
   );
-}  
+} 
 function displayUsers() {
 
   const container = document.getElementById("userRecords");
