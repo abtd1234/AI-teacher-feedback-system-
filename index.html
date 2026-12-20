@@ -986,6 +986,85 @@ function logout() {
     </table>
   `;
 }
+ function exportReportsPDF() {
+
+  const reportContent = document.getElementById("reports");
+
+  if (!reportContent) {
+    alert("Reports section not found!");
+    return;
+  }
+
+  const printWindow = window.open("", "_blank");
+
+  if (!printWindow) {
+    alert("Please allow pop-ups to export the report.");
+    return;
+  }
+
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>Teacher Feedback Reports</title>
+
+      <style>
+        body {
+          font-family: Arial, sans-serif;
+          padding: 20px;
+          color: #222;
+        }
+
+        h2, h3 {
+          color: #176b45;
+        }
+
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          margin-bottom: 25px;
+        }
+
+        th, td {
+          border: 1px solid #777;
+          padding: 7px;
+          text-align: left;
+          font-size: 12px;
+        }
+
+        th {
+          background: #e5eee8;
+        }
+
+        button, form {
+          display: none;
+        }
+
+        @media print {
+          body {
+            padding: 10px;
+          }
+        }
+      </style>
+    </head>
+
+    <body>
+      <h2>AI Teacher Feedback System</h2>
+      <h3>Teacher Reports</h3>
+
+      ${reportContent.innerHTML}
+
+    </body>
+    </html>
+  `);
+
+  printWindow.document.close();
+
+  printWindow.onload = function() {
+    printWindow.focus();
+    printWindow.print();
+  };
+} 
 </script>
 </body>
 </html>
