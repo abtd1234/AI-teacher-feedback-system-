@@ -777,28 +777,6 @@ function checkUserPermission(page) {
  // =================================
 // NEW LOGIN SYSTEM
 // =================================
-
-// LOAD USERS
-let users = JSON.parse(
-  localStorage.getItem("teacherUsers") || "[]"
-);
-
-// CREATE FIRST ADMIN
-if (!users.some(user => user.username === "teacher1")) {
-
-  users.push({
-    name: "System Administrator",
-    username: "teacher1",
-    password: "123456",
-    role: "Regional Admin"
-  });
-
-  localStorage.setItem(
-    "teacherUsers",
-    JSON.stringify(users)
-  );
-}
-
 // ROLE PERMISSIONS
 const permissions = {
   "Teacher": ["home", "lessons", "reflection", "feedback", "reports"],
@@ -821,10 +799,12 @@ newLoginForm.addEventListener("submit", function(event) {
     localStorage.getItem("teacherUsers") || "[]"
   );
 
-  const matchedUser = users.find(user =>
+const matchedUser = users.find(function(user) {
+  return (
     user.username.trim().toLowerCase() === username.toLowerCase() &&
     user.password === password
   );
+});  
 
   const message = document.getElementById("loginMessage");
 
