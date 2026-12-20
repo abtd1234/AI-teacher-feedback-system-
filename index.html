@@ -624,8 +624,11 @@ if (planForm) {
     document.getElementById("planMessage").textContent =
       "Plan saved successfully! / ዕቅዱ ተመዝግቧል!";
 
-    planForm.reset();
-    displayPlans();
+  planForm.reset();
+
+displayPlans();
+
+updateDashboard();  
   });
 }
 
