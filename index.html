@@ -283,6 +283,11 @@ Save Improvement Plan / ዕቅዱን መዝግብ
 
 <div class="card">
   <h3>Reports Summary / የሪፖርት ማጠቃለያ</h3>
+  <h3>Lesson Details / የትምህርት ዝርዝር</h3>
+<div id="reportLessonDetails"></div>
+
+<h3>Reflection Details / የራስ ግምገማ ዝርዝር</h3>
+<div id="reportReflectionDetails"></div>
 
   <p>Total Lessons: <span id="reportLessonCount">0</span></p>
 
@@ -896,6 +901,7 @@ function logout() {
     localStorage.getItem("teacherPlans") || "[]"
   );
 
+  // UPDATE COUNTS
   document.getElementById("reportLessonCount").textContent =
     lessons.length;
 
@@ -904,7 +910,43 @@ function logout() {
 
   document.getElementById("reportPlanCount").textContent =
     plans.length;
-} 
+
+  // SHOW LESSON DETAILS
+  const lessonBox = document.getElementById("reportLessonDetails");
+
+  lessonBox.innerHTML = "";
+
+  lessons.forEach((lesson, index) => {
+
+    const item = document.createElement("p");
+
+    item.textContent =
+      "Lesson " + (index + 1) + ": " +
+      JSON.stringify(lesson);
+
+    lessonBox.appendChild(item);
+
+  });
+
+  // SHOW REFLECTION DETAILS
+  const reflectionBox =
+    document.getElementById("reportReflectionDetails");
+
+  reflectionBox.innerHTML = "";
+
+  reflections.forEach((reflection, index) => {
+
+    const item = document.createElement("p");
+
+    item.textContent =
+      "Reflection " + (index + 1) + ": " +
+      JSON.stringify(reflection);
+
+    reflectionBox.appendChild(item);
+
+  });
+
+}
 </script>
 </body>
 </html>
