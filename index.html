@@ -285,6 +285,9 @@ Save Improvement Plan / ዕቅዱን መዝግብ
  <button type="button" onclick="exportReportsPDF()">
   Export Reports as PDF
 </button> 
+ <button type="button" onclick="exportReportsExcel()">
+  Export Reports to Excel
+</button> 
   <h3>Reports Summary / የሪፖርት ማጠቃለያ</h3>
   <h3>Lesson Details / የትምህርት ዝርዝር</h3>
 <div id="reportLessonDetails"></div>
@@ -1067,6 +1070,87 @@ function logout() {
     printWindow.focus();
     printWindow.print();
   };
+} 
+ function exportReportsExcel() {
+
+  const lessons = JSON.parse(
+    localStorage.getItem("teacherLessons") || "[]"
+  );
+
+  const reflections = JSON.parse(
+    localStorage.getItem("teacherReflections") || "[]"
+  );
+
+  const plans = JSON.parse(
+    localStorage.getItem("teacherPlans") || "[]"
+  );
+
+  let csv = "AI TEACHER FEEDBACK SYSTEM REPORTS\n\n";
+
+  // LESSON DETAILS
+  csv += "LESSON DETAILS\n";
+  csv += "Teacher,School,Subject,Grade,Topic,Date\n";
+
+  lessons.forEach(item => {
+    csv += [
+      item.teacher,
+      item.school,
+      item.subject,
+      item.grade,
+      item.topic,
+      item.date
+    ].map(value =>
+      '"' + String(value || "").replace(/"/g, '""') + '"'
+    ).join(",") + "\n";
+  });
+
+  // REFLECTION DETAILS
+  csv += "\nREFLECTION DETAILS\n";
+  csv += "Topic,Understanding,Went Well,Challenges,Improvement\n";
+
+  reflections.forEach(item => {
+    csv += [
+      item.topic,
+      item.understanding,
+      item.wentWell,
+      item.challenges,
+      item.improvement
+    ].map(value =>
+      '"' + String(value || "").replace(/"/g, '""') + '"'
+    ).join(",") + "\n";
+  });
+
+  // IMPROVEMENT PLAN DETAILS
+  csv += "\nIMPROVEMENT PLAN DETAILS\n";
+  csv += "Area,Action,Expected Result,Target Date\n";
+
+  plans.forEach(item => {
+    csv += [
+      item.area,
+      item.action,
+      item.result,
+      item.date
+    ].map(value =>
+      '"' + String(value || "").replace(/"/g, '""') + '"'
+    ).join(",") + "\n";
+  });
+
+  const blob = new Blob(
+    ["\uFEFF" + csv],
+    { type: "text/csv;charset=utf-8;" }
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "Teacher_Feedback_Reports.csv";
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  URL.revokeObjectURL(url);
 } 
 </script>
 </body>
