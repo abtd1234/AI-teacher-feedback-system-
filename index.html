@@ -288,6 +288,21 @@ Save Improvement Plan / ዕቅዱን መዝግብ
  <button type="button" onclick="exportReportsExcel()">
   Export Reports to Excel
 </button> 
+  <button type="button" onclick="backupData()">
+  Download Data Backup
+</button>
+
+<button type="button" onclick="document.getElementById('restoreFile').click()">
+  Restore Data
+</button>
+
+<input
+  type="file"
+  id="restoreFile"
+  accept=".json,application/json"
+  style="display:none"
+  onchange="restoreData(event)"
+>
   <h3>Reports Summary / የሪፖርት ማጠቃለያ</h3>
   <h3>Lesson Details / የትምህርት ዝርዝር</h3>
 <div id="reportLessonDetails"></div>
@@ -1151,7 +1166,115 @@ function logout() {
   document.body.removeChild(link);
 
   URL.revokeObjectURL(url);
-} 
+}
+function backupData() {
+
+  const backup = {
+    teacherUsers: JSON.parse(
+      localStorage.getItem("teacherUsers") || "[]"
+    ),
+
+    teacherLessons: JSON.parse(
+      localStorage.getItem("teacherLessons") || "[]"
+    ),
+
+    teacherReflections: JSON.parse(
+      localStorage.getItem("teacherReflections") || "[]"
+    ),
+
+    teacherPlans: JSON.parse(
+      localStorage.getItem("teacherPlans") || "[]"
+    ),
+
+    backupDate: new Date().toISOString()
+  };
+
+  const data = JSON.stringify(backup, null, 2);
+
+  const blob = new Blob(
+    [data],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "Teacher_Feedback_Backup.json";
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  URL.revokeObjectURL(url);
+
+  alert("Backup downloaded successfully!");
+}  
+function restoreData(event) {
+
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+
+    try {
+
+      const backup = JSON.parse(e.target.result);
+
+      if (
+        !backup ||
+        !Array.isArray(backup.teacherUsers) ||
+        !Array.isArray(backup.teacherLessons) ||
+        !Array.isArray(backup.teacherReflections) ||
+        !Array.isArray(backup.teacherPlans)
+      ) {
+        alert("Invalid backup file!");
+        return;
+      }
+
+      const confirmRestore = confirm(
+        "Restoring will replace current data. Continue?"
+      );
+
+      if (!confirmRestore) return;
+
+      localStorage.setItem(
+        "teacherUsers",
+        JSON.stringify(backup.teacherUsers)
+      );
+
+      localStorage.setItem(
+        "teacherLessons",
+        JSON.stringify(backup.teacherLessons)
+      );
+
+      localStorage.setItem(
+        "teacherReflections",
+        JSON.stringify(backup.teacherReflections)
+      );
+
+      localStorage.setItem(
+        "teacherPlans",
+        JSON.stringify(backup.teacherPlans)
+      );
+
+      alert("Data restored successfully!");
+
+      location.reload();
+
+    } catch (error) {
+
+      alert("Error reading backup file!");
+
+    }
+  };
+
+  reader.readAsText(file);
+
+}  
 </script>
 </body>
 </html>
